@@ -27,6 +27,7 @@ typedef struct {
 
 
 // Parsing
+void* parse_script(char*);
 void* parse_line(char*);
 
 // Handling
@@ -35,8 +36,9 @@ void run_line(void*);
 // File handling functions
 void* load_script(const char*);
 
-
 // Utility functions
 void print_script(void*);
+
+char** split(char*, char*);
 
 #endif  // ISEE_H

@@ -1,14 +1,21 @@
 #include <stddef.h>
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
 #include "isee.h"
 
 void* parse_script(char* script_contents) {
-  size_t len_chars = strlen(script_contents);
+  // Testing first line
+  printf("ISEE\n");
+  
+  printf("Source: \n%s\n\n", script_contents);
 
-  char line_buffer[512];
-  size_t line_char_index = 0;
+  char** lines = split(script_contents, "\n");
+
+  char* line0 = lines[0];
+
+  printf("%s\n", line0);
 
   return NULL;
 }

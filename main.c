@@ -17,13 +17,9 @@ int main(int argc, char** argv) {
     return 1;
   }
 
-  char* buffer = malloc(1000);
+  char* script = (char*) load_script((const char*) filepath);
+  parse_script(script);
 
-  load_script((const char*) filepath, buffer);
-
-  printf("%s:\n%s\n", filepath, buffer);
-
-  free(buffer);
 
   return 0;
 }

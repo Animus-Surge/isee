@@ -5,12 +5,13 @@
 #include "memory.h"
 
 #include <stddef.h>
+#include <stdint.h>
 #include <stdlib.h>
 
-static void* local_heap;
-static void* local_stack;
+static uint8_t local_heap[LMEM_HEAP_SIZE];
+static uint8_t local_stack[LMEM_STACK_SIZE];
 
-static size_t stack_pointer = LMEM_STACK_SIZE - 1;
+static void* stackptr = &local_stack[LMEM_STACK_SIZE-1];
 
 // Initializes local memory buffers
 void init_lmem() {
@@ -28,3 +29,6 @@ void bfree(void* buf) {
 }
 
 // Stack functions
+void pushc(char c) {
+
+}

@@ -20,6 +20,5 @@ void* load_script(const char* filepath) {
 
   fread(buffer, sizeof(char), MAX_FILESIZE_CHAR, file);
 
-  // Now we convert every line into a line struct.
-  
+  return buffer; 
 }

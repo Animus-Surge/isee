@@ -1,5 +1,6 @@
 #include <stddef.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 
 #include "isee.h"
@@ -13,7 +14,7 @@ void print_script(void* script) {
   printf("####################\n\n");
 
   while (current_line->next_line != NULL) {
-    printf("%-5d | %s\n", linenum, current_line->line_contents);
+    printf("%-5u | %s\n", linenum, current_line->line_contents);
 
     current_line = current_line->next_line;
     linenum++;
@@ -22,3 +23,21 @@ void print_script(void* script) {
   printf("\n");
 }
 
+
+char** split(char* source, char* sep) {
+  char** token_arr = malloc(512 * 1000);
+  size_t token_index = 0;
+
+  char* token = strtok(source, sep);
+  while (token) {
+    if (strlen(token) == 0) continue;
+
+    token_arr[token_index] = token;
+    token_index++; // Built-in safety check! It'll segfault if it overflows
+    token = strtok(NULL, sep);
+  }
+
+  printf("%s\n", token_arr[0]);
+  
+  return token_arr;
+}
