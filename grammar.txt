@@ -1,46 +1,36 @@
-Example script:
+SCRIPT -> LINELIST
 
-// test.c
+LINELIST -> LINE LINELIST
+LINE -> STATEMENT ; | PREPROCESSOR
 
-#include <stdio.h>
+# Values and types
+BUILTIN_TYPE -> int | char | float | void
+IDENTIFIER -> [a-zA-Z0-9_]+
 
-int main() {
-  printf("Hello World!\n");
-  return 0;
-}
+STRING -> " \.+ "
+INTEGER -> [0-9]+
+FLOAT -> [0-9]+.[0-9]+f
+VALUE -> STRING | INTEGER | FLOAT
 
+TYPES -> IDENTIFIER | struct IDENTIFIER | BUILTIN_TYPE
 
+# Expressions
+NUMERIC_ARITH -> INTEGER | INTEGER ARITH NUMERIC_ARITH | ( INTEGER ARITH NUMERIC_ARITH )
+NUMERIC_COMPARISON -> INTEGER | INTEGER COMPARISON NUMERIC_COMPARISON | ( INTEGER COMPARISON NUMERIC_COMPARISON )
+NUMERIC_BITWISE -> INTEGER | INTEGER BITWISE NUMERIC_BITWISE | ( INTEGER BITWISE NUMERIC_BITWISE )
+EXPRESSION -> VALUE | NUMERIC_ARITH | NUMERIC_COMPARISON | NUMERIC_BITWISE
 
-Grammar
+# Operators
+COMPARISON -> == | != | >= | <= | > | <
+BITWISE -> & | \| | ~ | ^ | ! | << | >>
+ARITH -> + | - | / | * | **
+INLINE_MATH_OPERATOR -> ++ | --
 
-NUMBER     = \-?[0-9]+\.?[0-9]*f?
-IDENTIFIER = [a-zA-Z][a-zA-Z0-9_]*
+# Statements
+INLINE_MATH -> IDENTIFIER INLINE_MATH_OPERATOR | IDENTIFIER 
+LVAR_DECL -> TYPES IDENTIFIER
+LVAR_DECLDEF -> TYPES IDENTIFIER = EXPRESSION
 
-BUILTIN_DATATYPE = int | char | bool | float | void | struct
-
-OPERATOR   = = | + | - | == | * | ** | > | < | >= | <= | ! | != | /
-KEYWORD    = const | break | if | else | BUILTIN_DATATYPE
-TYPE       = IDENTIFIER | BUILTIN_DATATYPE
-
-EXPRESSION = { &?*?IDENTIFIER | NUMBER } [ OPERATOR EXPRESSION ]
-DECLARATION = TYPE IDENTIFIER
-DECLARE_ASSIGN = DECLARATION = EXPRESSION
-:: Note: assignments can be shown as expressions.
-
-IF = if ( EXPRESSION ) BLOCK
-ELSEIF = else if ( EXPRESSION ) BLOCK
-ELSE = else BLOCK
-
-CONTROL = IF | ELSEIF | ELSE
-
-OPERATION = EXPRESSION | DECLARATION | DECLARE_ASSIGN | STATEMENT | CONTROL ;
-OPLIST = OPERATION [ OPLIST ]
-
-PARAMETER = DECLARATION
-PARAMLIST = PARAMETER , [ PARAMLIST ]
-
-BLOCK = OPERATION | { OPLIST }
-
-FUNCTION = [ inline ] TYPE ( PARAMLIST ) BLOCK
-
+# Preprocessors
+PREPROCESSOR_KEYW -> if | elseif | else | endif | ifdef | ifndef | define | include
 

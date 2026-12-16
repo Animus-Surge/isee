@@ -26,12 +26,14 @@ typedef struct {
 } script_t; 
 
 
-void parse(void*);
-void parseline(void*);
+// Parsing
+void* parse_line(char*);
 
+// Handling
+void run_line(void*);
 
 // File handling functions
-void load_script(const char*, void*);
+void* load_script(const char*);
 
 
 // Utility functions
