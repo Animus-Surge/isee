@@ -24,20 +24,18 @@ void print_script(void* script) {
 }
 
 
-char** split(char* source, char* sep) {
-  char** token_arr = malloc(512 * 1000);
-  size_t token_index = 0;
+size_t split(char** array, char* source, char* sep) {
+  size_t index = 0;
 
   char* token = strtok(source, sep);
   while (token) {
+    // Ignore blank lines
     if (strlen(token) == 0) continue;
 
-    token_arr[token_index] = token;
-    token_index++; // Built-in safety check! It'll segfault if it overflows
+    array[index] = token;
+    index++; // Built-in safety check! It'll segfault if it overflows
     token = strtok(NULL, sep);
   }
 
-  printf("%s\n", token_arr[0]);
-  
-  return token_arr;
+  return index;
 }

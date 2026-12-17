@@ -39,6 +39,6 @@ void* load_script(const char*);
 // Utility functions
 void print_script(void*);
 
-char** split(char*, char*);
+size_t split(char**, char*, char*);
 
 #endif  // ISEE_H

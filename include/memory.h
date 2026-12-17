@@ -29,24 +29,16 @@ typedef struct {
   union lvar_type value;
 } lvar_t;
 
-void init_lmem(void);
-void destroy_lmem(void);
-
 // Heap functions
 void* bmalloc(size_t);
 void* brealloc(void*, size_t);
 void bfree(void*);
 
 // Stack functions
+void lpush(char);
+char lpop(void);
+char lpeek(void);
 
-void pushc(char); // 8 bit
-void pushi(int);  // 16 bit
-void pushf(float); // 32 bit
-void pushl(long int); // 32 bit
-
-char popc(void);
-int popi(void);
-float popf(void);
-float popl(long int);
+// Local variable functions
 
 #endif

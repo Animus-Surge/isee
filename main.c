@@ -20,6 +20,5 @@ int main(int argc, char** argv) {
   char* script = (char*) load_script((const char*) filepath);
   parse_script(script);
 
-
   return 0;
 }
